@@ -1,36 +1,107 @@
-import { useEffect, useState } from 'react';
-import api from '../../services/api';
+import { useEffect, useState } from "react";
+import api from "../../services/api";
 
-export default function AssetDirectory() {
-  const [assets, setAssets] = useState([]);
 
-  useEffect(() => {
-    const load = async () => {
-      const { data } = await api.get('/assets');
-      setAssets(data.data || []);
-    };
-    load();
-  }, []);
+export default function AssetDirectory(){
+
+  const [assets,setAssets]=useState([]);
+
+
+  const loadAssets=async()=>{
+
+    const {data}=await api.get("/assets");
+
+    setAssets(data.data || []);
+
+  };
+
+
+  useEffect(()=>{
+    loadAssets();
+  },[]);
+
+
 
   return (
+
     <div className="space-y-6">
-      <div className="rounded-2xl bg-white p-6 shadow-sm border border-slate-200">
-        <h1 className="text-2xl font-semibold text-slate-900">Asset Directory</h1>
-        <p className="mt-2 text-sm text-slate-600">Review the current asset inventory and status.</p>
+
+
+      <div className="bg-white border rounded-2xl p-6">
+
+        <h1 className="text-2xl font-semibold">
+          Asset Directory
+        </h1>
+
+        <p className="text-sm text-slate-600 mt-2">
+          View and manage organization assets.
+        </p>
+
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        {assets.map((asset) => (
-          <div key={asset.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-slate-900">{asset.name}</h3>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">{asset.status}</span>
-            </div>
-            <p className="mt-2 text-sm text-slate-600">Category: {asset.category || 'Uncategorized'}</p>
-            <p className="mt-1 text-sm text-slate-600">Location: {asset.location || 'Unknown'}</p>
-            <p className="mt-1 text-sm text-slate-600">Assigned to: {asset.assignedTo || 'Unassigned'}</p>
+
+
+
+      <div className="grid md:grid-cols-2 gap-4">
+
+
+      {
+        assets.map(asset=>(
+
+          <div
+            key={asset.id}
+            className="bg-white border rounded-2xl p-5 shadow-sm"
+          >
+
+            <h2 className="font-semibold text-lg">
+              {asset.name}
+            </h2>
+
+
+            <p className="text-sm text-slate-600">
+              Tag: {asset.assetTag}
+            </p>
+
+
+            <p className="text-sm">
+              Category:
+              {" "}
+              {asset.category?.name || "N/A"}
+            </p>
+
+
+            <p className="text-sm">
+              Department:
+              {" "}
+              {asset.department?.name || "N/A"}
+            </p>
+
+
+            <p className="text-sm">
+              Status:
+              {" "}
+              {asset.status}
+            </p>
+
+
+            <p className="text-sm">
+              Warranty:
+              {" "}
+              {asset.warrantyEnd || "N/A"}
+            </p>
+
+
           </div>
-        ))}
+
+
+        ))
+      }
+
+
       </div>
+
+
     </div>
+
   );
+
 }

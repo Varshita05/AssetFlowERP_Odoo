@@ -23,7 +23,20 @@ const navigation = [
     ]
   },
 
-  { name: 'Allocation & Transfer', to: '/allocation' },
+  {
+    name: 'Allocation & Transfer',
+    to: '/allocation/directory',
+    children: [
+      {
+        name: 'Allocation Directory',
+        to: '/allocation/directory'
+      },
+      {
+        name: 'Allocate Asset',
+        to: '/allocation/create'
+      }
+    ]
+  },
   { name: 'Resource Booking', to: '/booking' },
   { name: 'Maintenance', to: '/maintenance' },
   { name: 'Audit', to: '/audit' },
@@ -38,7 +51,8 @@ export default function DashboardLayout() {
 
   const [openMenus, setOpenMenus] = useState({
     Organization: true,
-    Assets: true
+    Assets: true,
+    'Allocation & Transfer': true
   });
 
   const toggleMenu = (menu) => {

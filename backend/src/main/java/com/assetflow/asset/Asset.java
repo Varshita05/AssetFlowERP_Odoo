@@ -1,108 +1,155 @@
 package com.assetflow.asset;
 
+import com.assetflow.category.Category;
+import com.assetflow.department.Department;
+import com.assetflow.employee.Employee;
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "assets")
 public class Asset {
+
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
+    @Column(name = "asset_tag", nullable = false, unique = true)
+    private String assetTag;
+
+
     @Column(nullable = false)
     private String name;
 
-    private String category;
-    private String serialNumber;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+
+
+    @Column(nullable = false)
     private String status = "AVAILABLE";
-    private String assignedTo;
-    private String location;
-    private String purchaseDate;
-    private String description;
 
-    public Asset() {
+
+
+    @Column(name = "purchase_date")
+    private LocalDate purchaseDate;
+
+
+
+    @Column(name = "warranty_end")
+    private LocalDate warrantyEnd;
+
+
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "assigned_to")
+    private Employee assignedTo;
+
+
+
+    public Asset(){
+
     }
 
-    public Asset(String name, String category, String serialNumber, String status, String assignedTo, String location, String purchaseDate, String description) {
-        this.name = name;
-        this.category = category;
-        this.serialNumber = serialNumber;
-        this.status = status;
-        this.assignedTo = assignedTo;
-        this.location = location;
-        this.purchaseDate = purchaseDate;
-        this.description = description;
-    }
+
 
     public Long getId() {
         return id;
     }
 
+
     public void setId(Long id) {
         this.id = id;
     }
+
+
+    public String getAssetTag() {
+        return assetTag;
+    }
+
+
+    public void setAssetTag(String assetTag) {
+        this.assetTag = assetTag;
+    }
+
 
     public String getName() {
         return name;
     }
 
+
     public void setName(String name) {
         this.name = name;
     }
 
-    public String getCategory() {
+
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+
+    public void setCategory(Category category) {
         this.category = category;
     }
 
-    public String getSerialNumber() {
-        return serialNumber;
+
+    public Department getDepartment() {
+        return department;
     }
 
-    public void setSerialNumber(String serialNumber) {
-        this.serialNumber = serialNumber;
+
+    public void setDepartment(Department department) {
+        this.department = department;
     }
+
 
     public String getStatus() {
         return status;
     }
 
+
     public void setStatus(String status) {
         this.status = status;
     }
 
-    public String getAssignedTo() {
-        return assignedTo;
-    }
 
-    public void setAssignedTo(String assignedTo) {
-        this.assignedTo = assignedTo;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
-    }
-
-    public String getPurchaseDate() {
+    public LocalDate getPurchaseDate() {
         return purchaseDate;
     }
 
-    public void setPurchaseDate(String purchaseDate) {
+
+    public void setPurchaseDate(LocalDate purchaseDate) {
         this.purchaseDate = purchaseDate;
     }
 
-    public String getDescription() {
-        return description;
+
+    public LocalDate getWarrantyEnd() {
+        return warrantyEnd;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+
+    public void setWarrantyEnd(LocalDate warrantyEnd) {
+        this.warrantyEnd = warrantyEnd;
+    }
+
+
+    public Employee getAssignedTo() {
+        return assignedTo;
+    }
+
+
+    public void setAssignedTo(Employee assignedTo) {
+        this.assignedTo = assignedTo;
     }
 }

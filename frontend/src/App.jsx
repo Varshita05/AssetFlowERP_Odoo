@@ -10,7 +10,9 @@ import Employees from './pages/organization/Employees';
 import RegisterAsset from './pages/assets/RegisterAsset';
 import AssetDirectory from './pages/assets/AssetDirectory';
 import AssetDetails from './pages/assets/AssetDetails';
-import Allocation from './pages/allocation/Allocation';
+import AllocateAsset from './pages/allocation/AllocateAsset';
+import AllocationDirectory from './pages/allocation/AllocationDirectory';
+import AllocationDetails from './pages/allocation/AllocationDetails';
 import Booking from './pages/booking/Booking';
 import Maintenance from './pages/maintenance/Maintenance';
 import Audit from './pages/audit/Audit';
@@ -49,7 +51,9 @@ function App() {
           <Route path="/assets/register" element={<RegisterAsset />} />
           <Route path="/assets/directory" element={<AssetDirectory />} />
           <Route path="/assets/:id" element={<AssetDetails />} />
-          <Route path="/allocation" element={<Allocation />} />
+          <Route path="/allocation/directory" element={<AllocationDirectory />} />
+          <Route path="/allocation/create" element={<AllocateAsset />} />
+          <Route path="/allocation/:id" element={<AllocationDetails />} />
           <Route path="/booking" element={<Booking />} />
           <Route path="/maintenance" element={<Maintenance />} />
           <Route path="/audit" element={<Audit />} />
