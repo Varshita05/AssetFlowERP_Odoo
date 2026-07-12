@@ -1,0 +1,52 @@
+import { Routes, Route } from 'react-router-dom';
+import DashboardLayout from './layouts/DashboardLayout';
+import AuthLayout from './layouts/AuthLayout';
+import Login from './pages/auth/Login';
+import Signup from './pages/auth/Signup';
+import Dashboard from './pages/dashboard/Dashboard';
+import Departments from './pages/organization/Departments';
+import Categories from './pages/organization/Categories';
+import Employees from './pages/organization/Employees';
+import RegisterAsset from './pages/assets/RegisterAsset';
+import AssetDirectory from './pages/assets/AssetDirectory';
+import AssetDetails from './pages/assets/AssetDetails';
+import Allocation from './pages/allocation/Allocation';
+import Booking from './pages/booking/Booking';
+import Maintenance from './pages/maintenance/Maintenance';
+import Audit from './pages/audit/Audit';
+import Reports from './pages/reports/Reports';
+import Activity from './pages/activity/Activity';
+import Notifications from './pages/notifications/Notifications';
+import Profile from './pages/profile/Profile';
+
+function App() {
+  return (
+    <Routes>
+      <Route element={<AuthLayout />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+      </Route>
+
+      <Route element={<DashboardLayout />}>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/organization/departments" element={<Departments />} />
+        <Route path="/organization/categories" element={<Categories />} />
+        <Route path="/organization/employees" element={<Employees />} />
+        <Route path="/assets/register" element={<RegisterAsset />} />
+        <Route path="/assets/directory" element={<AssetDirectory />} />
+        <Route path="/assets/:id" element={<AssetDetails />} />
+        <Route path="/allocation" element={<Allocation />} />
+        <Route path="/booking" element={<Booking />} />
+        <Route path="/maintenance" element={<Maintenance />} />
+        <Route path="/audit" element={<Audit />} />
+        <Route path="/reports" element={<Reports />} />
+        <Route path="/notifications" element={<Notifications />} />
+        <Route path="/activity" element={<Activity />} />
+        <Route path="/profile" element={<Profile />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export default App;
