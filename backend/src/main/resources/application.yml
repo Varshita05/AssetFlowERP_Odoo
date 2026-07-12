@@ -26,10 +26,10 @@ spring:
       password: admin123
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 jwt:
-  secret: assetflow-secret-key
+  secret: assetflow-secret-key-2026-super-secure-secret-for-jwt-authentication
   expiration: 86400000
 
 ---
