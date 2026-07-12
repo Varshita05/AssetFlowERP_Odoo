@@ -3,6 +3,10 @@ package com.assetflow.employee;
 import com.assetflow.department.Department;
 import jakarta.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+
 @Entity
 @Table(name = "employees")
 public class Employee {

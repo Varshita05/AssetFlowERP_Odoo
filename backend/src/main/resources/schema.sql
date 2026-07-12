@@ -69,22 +69,39 @@ CREATE TABLE IF NOT EXISTS transfer_requests (
 );
 
 CREATE TABLE IF NOT EXISTS bookings (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  asset_id BIGINT NOT NULL,
-  booked_by BIGINT,
-  start_date DATETIME,
-  end_date DATETIME,
-  status VARCHAR(50) NOT NULL
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    resource_name VARCHAR(150) NOT NULL,
+    booked_by BIGINT,
+    booking_date DATE,
+    start_time TIME,
+    end_time TIME,
+    status VARCHAR(50) NOT NULL,
+    CONSTRAINT fk_booking_employee
+        FOREIGN KEY (booked_by)
+        REFERENCES employees(id)
 );
 
-CREATE TABLE IF NOT EXISTS maintenance_requests (
+CREATE TABLE IF NOT EXISTS maintenances (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    asset_id BIGINT NOT NULL,
+    issue VARCHAR(500),
+    priority VARCHAR(30) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    CONSTRAINT fk_maintenance_asset
+        FOREIGN KEY(asset_id)
+        REFERENCES assets(id)
+);
+
+CREATE TABLE IF NOT EXISTS audits (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   asset_id BIGINT NOT NULL,
-  requested_by BIGINT,
-  issue_description TEXT,
-  priority VARCHAR(50),
-  status VARCHAR(50) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  audit_date DATE NOT NULL,
+  auditor VARCHAR(150) NOT NULL,
+  remarks VARCHAR(500),
+  status VARCHAR(30) NOT NULL,
+  CONSTRAINT fk_audit_asset
+      FOREIGN KEY(asset_id)
+      REFERENCES assets(id)
 );
 
 CREATE TABLE IF NOT EXISTS audit_cycles (

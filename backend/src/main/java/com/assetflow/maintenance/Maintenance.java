@@ -1,29 +1,32 @@
 package com.assetflow.maintenance;
 
+import com.assetflow.asset.Asset;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "maintenances")
+@JsonIgnoreProperties({"hibernateLazyInitializer","handler"})
 public class Maintenance {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private String assetName;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "asset_id")
+    private Asset asset;
 
+    @Column(nullable = false,length = 500)
     private String issue;
-    private String priority = "MEDIUM";
-    private String status = "OPEN";
+
+    @Column(nullable = false)
+    private String priority="MEDIUM";
+
+    @Column(nullable = false)
+    private String status="OPEN";
 
     public Maintenance() {
-    }
-
-    public Maintenance(String assetName, String issue, String priority, String status) {
-        this.assetName = assetName;
-        this.issue = issue;
-        this.priority = priority;
-        this.status = status;
     }
 
     public Long getId() {
@@ -34,12 +37,12 @@ public class Maintenance {
         this.id = id;
     }
 
-    public String getAssetName() {
-        return assetName;
+    public Asset getAsset() {
+        return asset;
     }
 
-    public void setAssetName(String assetName) {
-        this.assetName = assetName;
+    public void setAsset(Asset asset) {
+        this.asset = asset;
     }
 
     public String getIssue() {

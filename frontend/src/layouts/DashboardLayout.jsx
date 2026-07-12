@@ -37,9 +37,42 @@ const navigation = [
       }
     ]
   },
-  { name: 'Resource Booking', to: '/booking' },
-  { name: 'Maintenance', to: '/maintenance' },
-  { name: 'Audit', to: '/audit' },
+  {
+    name: "Resource Booking",
+    to: "/booking/directory",
+    children: [
+      { name: "Book Resource", to: "/booking/create" },
+      { name: "Booking Directory", to: "/booking/directory" }
+    ]
+  },
+  {
+    name: "Maintenance",
+    to: "/maintenance/directory",
+    children: [
+      {
+        name: "Create Ticket",
+        to: "/maintenance/create"
+      },
+      {
+        name: "Maintenance Directory",
+        to: "/maintenance/directory"
+      }
+    ]
+  },
+  {
+    name: "Audit",
+    to: "/audit/directory",
+    children: [
+      {
+        name: "Create Audit",
+        to: "/audit/create"
+      },
+      {
+        name: "Audit Directory",
+        to: "/audit/directory"
+      }
+    ]
+  },
   { name: 'Reports & Analytics', to: '/reports' },
   { name: 'Notifications', to: '/notifications' },
   { name: 'Activity Logs', to: '/activity' },
@@ -52,7 +85,10 @@ export default function DashboardLayout() {
   const [openMenus, setOpenMenus] = useState({
     Organization: true,
     Assets: true,
-    'Allocation & Transfer': true
+    Allocation: true,
+    Booking: true,
+    Maintenance: true,
+    Audit: true
   });
 
   const toggleMenu = (menu) => {

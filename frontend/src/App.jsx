@@ -13,9 +13,13 @@ import AssetDetails from './pages/assets/AssetDetails';
 import AllocateAsset from './pages/allocation/AllocateAsset';
 import AllocationDirectory from './pages/allocation/AllocationDirectory';
 import AllocationDetails from './pages/allocation/AllocationDetails';
-import Booking from './pages/booking/Booking';
-import Maintenance from './pages/maintenance/Maintenance';
-import Audit from './pages/audit/Audit';
+import BookingResource from "./pages/booking/BookingResource";
+import BookingDirectory from "./pages/booking/BookingDirectory";
+import BookingDetails from "./pages/booking/BookingDetails";
+import CreateMaintenance from "./pages/maintenance/CreateMaintenance";
+import MaintenanceDirectory from "./pages/maintenance/MaintenanceDirectory";
+import CreateAudit from "./pages/audit/CreateAudit";
+import AuditDirectory from "./pages/audit/AuditDirectory";
 import Reports from './pages/reports/Reports';
 import Activity from './pages/activity/Activity';
 import Notifications from './pages/notifications/Notifications';
@@ -54,9 +58,13 @@ function App() {
           <Route path="/allocation/directory" element={<AllocationDirectory />} />
           <Route path="/allocation/create" element={<AllocateAsset />} />
           <Route path="/allocation/:id" element={<AllocationDetails />} />
-          <Route path="/booking" element={<Booking />} />
-          <Route path="/maintenance" element={<Maintenance />} />
-          <Route path="/audit" element={<Audit />} />
+          <Route path="/booking/create" element={<BookingResource />} />
+          <Route path="/booking/directory" element={<BookingDirectory />} />
+          <Route path="/booking/:id" element={<BookingDetails />} />
+          <Route path="/maintenance/create" element={<CreateMaintenance />} />
+          <Route path="/maintenance/directory" element={<MaintenanceDirectory />} />
+          <Route path="/audit/create" element={<CreateAudit />} />
+          <Route path="/audit/directory" element={<AuditDirectory />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/activity" element={<Activity />} />

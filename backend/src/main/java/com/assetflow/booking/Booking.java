@@ -1,33 +1,41 @@
 package com.assetflow.booking;
 
+import com.assetflow.employee.Employee;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "bookings")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Booking {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "resource_name", nullable = false)
     private String resourceName;
 
-    @Column(nullable = false)
-    private String bookedBy;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "booked_by")
+    private Employee bookedBy;
 
-    private String startDate;
-    private String endDate;
-    private String status = "PENDING";
+    @Column(name = "booking_date")
+    private LocalDate bookingDate;
+
+    @Column(name = "start_time")
+    private LocalTime startTime;
+
+    @Column(name = "end_time")
+    private LocalTime endTime;
+
+    @Column(nullable = false)
+    private String status = "BOOKED";
 
     public Booking() {
-    }
-
-    public Booking(String resourceName, String bookedBy, String startDate, String endDate, String status) {
-        this.resourceName = resourceName;
-        this.bookedBy = bookedBy;
-        this.startDate = startDate;
-        this.endDate = endDate;
-        this.status = status;
     }
 
     public Long getId() {
@@ -46,28 +54,36 @@ public class Booking {
         this.resourceName = resourceName;
     }
 
-    public String getBookedBy() {
+    public Employee getBookedBy() {
         return bookedBy;
     }
 
-    public void setBookedBy(String bookedBy) {
+    public void setBookedBy(Employee bookedBy) {
         this.bookedBy = bookedBy;
     }
 
-    public String getStartDate() {
-        return startDate;
+    public LocalDate getBookingDate() {
+        return bookingDate;
     }
 
-    public void setStartDate(String startDate) {
-        this.startDate = startDate;
+    public void setBookingDate(LocalDate bookingDate) {
+        this.bookingDate = bookingDate;
     }
 
-    public String getEndDate() {
-        return endDate;
+    public LocalTime getStartTime() {
+        return startTime;
     }
 
-    public void setEndDate(String endDate) {
-        this.endDate = endDate;
+    public void setStartTime(LocalTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(LocalTime endTime) {
+        this.endTime = endTime;
     }
 
     public String getStatus() {
@@ -77,4 +93,5 @@ public class Booking {
     public void setStatus(String status) {
         this.status = status;
     }
+
 }
