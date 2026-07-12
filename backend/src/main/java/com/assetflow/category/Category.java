@@ -3,7 +3,7 @@ package com.assetflow.category;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "categories")
+@Table(name = "asset_categories")
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

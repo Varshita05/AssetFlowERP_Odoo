@@ -1,29 +1,45 @@
 package com.assetflow.employee;
 
+import com.assetflow.department.Department;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "employees")
 public class Employee {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private String name;
+    @Column(name = "full_name", nullable = false)
+    private String fullName;
 
+    @Column(nullable = false, unique = true)
     private String email;
-    private String department;
-    private String role;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+    @Column(name = "position")
+    private String position;
+
+    @Column(name = "phone")
+    private String phone;
 
     public Employee() {
     }
 
-    public Employee(String name, String email, String department, String role) {
-        this.name = name;
+    public Employee(String fullName,
+                    String email,
+                    Department department,
+                    String position,
+                    String phone) {
+        this.fullName = fullName;
         this.email = email;
         this.department = department;
-        this.role = role;
+        this.position = position;
+        this.phone = phone;
     }
 
     public Long getId() {
@@ -34,12 +50,12 @@ public class Employee {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getFullName() {
+        return fullName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     public String getEmail() {
@@ -50,19 +66,27 @@ public class Employee {
         this.email = email;
     }
 
-    public String getDepartment() {
+    public Department getDepartment() {
         return department;
     }
 
-    public void setDepartment(String department) {
+    public void setDepartment(Department department) {
         this.department = department;
     }
 
-    public String getRole() {
-        return role;
+    public String getPosition() {
+        return position;
     }
 
-    public void setRole(String role) {
-        this.role = role;
+    public void setPosition(String position) {
+        this.position = position;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 }
