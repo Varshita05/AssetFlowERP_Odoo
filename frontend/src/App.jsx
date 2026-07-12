@@ -70,7 +70,8 @@ function App() {
           <Route path="/notifications/create" element={<CreateNotification />} />
           <Route path="/notifications/directory" element={<NotificationDirectory />} />
           <Route path="/activity" element={<ActivityTimeLine />} />
-          <Route path="/profile" element={<Profile />} />
+          { /* /profile temporarily disabled until backend profile API is fixed */ }
+          { /* <Route path="/profile" element={<Profile />} /> */ }
         </Route>
       </Route>
     </Routes>

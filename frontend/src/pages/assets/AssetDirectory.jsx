@@ -34,8 +34,19 @@ export default function AssetDirectory(){
         </h1>
 
         <p className="text-sm text-slate-600 mt-2">
-          View and manage organization assets.
+          Browse active assets, current allocations, and warranty statuses for finance, IT, and operations.
         </p>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="rounded-2xl bg-slate-50 p-4 border border-slate-200">
+            <p className="text-sm text-slate-500">Total asset categories</p>
+            <p className="text-xl font-semibold">3</p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 p-4 border border-slate-200">
+            <p className="text-sm text-slate-500">Assets under active allocation</p>
+            <p className="text-xl font-semibold">1</p>
+          </div>
+        </div>
 
       </div>
 

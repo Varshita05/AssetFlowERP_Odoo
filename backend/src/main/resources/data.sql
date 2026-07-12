@@ -16,7 +16,9 @@ INSERT INTO departments (name, description) VALUES
 
 -- Employees
 INSERT INTO employees (full_name, email, department_id, position, phone) VALUES
-('Alicia Chen', 'alicia@assetflow.com', 1, 'IT Lead', '555-0101');
+('Alicia Chen', 'alicia@assetflow.com', 1, 'IT Lead', '555-0101'),
+('Marcus Rivera', 'marcus@assetflow.com', 2, 'Operations Manager', '555-0102'),
+('Priya Kapoor', 'priya@assetflow.com', 3, 'Finance Analyst', '555-0103');
 
 -- Asset Categories
 INSERT INTO asset_categories (name, description) VALUES
@@ -44,6 +46,26 @@ INSERT INTO assets (
     '2024-01-10',
     '2026-01-10',
     1
+),
+(
+    'AST-1002',
+    'Samsung 27" Monitor',
+    2,
+    1,
+    'IN_USE',
+    '2024-03-05',
+    '2026-03-05',
+    2
+),
+(
+    'AST-1003',
+    'HP LaserJet Pro',
+    3,
+    2,
+    'MAINTENANCE',
+    '2023-11-20',
+    '2025-11-20',
+    NULL
 );
 
 -- Asset Allocation

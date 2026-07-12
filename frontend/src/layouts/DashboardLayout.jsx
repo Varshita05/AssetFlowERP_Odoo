@@ -88,8 +88,9 @@ const navigation = [
       }
     ]
   },
-  { name: 'Activity Logs', to: '/activity' },
-  { name: 'Profile', to: '/profile' }
+  { name: 'Activity Logs', to: '/activity' }
+  // Profile entry temporarily disabled while backend profile functionality is fixed
+  // { name: 'Profile', to: '/profile' }
 ];
 
 export default function DashboardLayout() {

@@ -69,7 +69,7 @@ export default function ActivityTimeline() {
 
                             <p>
                                 <strong>Employee:</strong>{" "}
-                                {activity.employee?.name}
+                                {activity.employee?.fullName || activity.employee?.email || 'System'}
                             </p>
 
                             <p>
