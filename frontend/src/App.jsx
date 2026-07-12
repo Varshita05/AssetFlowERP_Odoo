@@ -21,8 +21,9 @@ import MaintenanceDirectory from "./pages/maintenance/MaintenanceDirectory";
 import CreateAudit from "./pages/audit/CreateAudit";
 import AuditDirectory from "./pages/audit/AuditDirectory";
 import Reports from './pages/reports/Reports';
-import Activity from './pages/activity/Activity';
-import Notifications from './pages/notifications/Notifications';
+import ActivityTimeLine from './pages/activity/ActivityTimeline';
+import CreateNotification from "./pages/notifications/CreateNotification";
+import NotificationDirectory from "./pages/notifications/NotificationDirectory";
 import Profile from './pages/profile/Profile';
 
 function PublicRoute() {
@@ -66,8 +67,9 @@ function App() {
           <Route path="/audit/create" element={<CreateAudit />} />
           <Route path="/audit/directory" element={<AuditDirectory />} />
           <Route path="/reports" element={<Reports />} />
-          <Route path="/notifications" element={<Notifications />} />
-          <Route path="/activity" element={<Activity />} />
+          <Route path="/notifications/create" element={<CreateNotification />} />
+          <Route path="/notifications/directory" element={<NotificationDirectory />} />
+          <Route path="/activity" element={<ActivityTimeLine />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
       </Route>

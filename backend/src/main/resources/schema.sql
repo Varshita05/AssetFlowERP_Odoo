@@ -104,33 +104,29 @@ CREATE TABLE IF NOT EXISTS audits (
       REFERENCES assets(id)
 );
 
-CREATE TABLE IF NOT EXISTS audit_cycles (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  name VARCHAR(150) NOT NULL,
-  scheduled_date DATE,
-  status VARCHAR(50) NOT NULL
+DROP TABLE IF EXISTS notifications;
+
+CREATE TABLE notifications (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    message VARCHAR(1000) NOT NULL,
+    employee_id BIGINT,
+    type VARCHAR(100) NOT NULL,
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP,
+    CONSTRAINT fk_notification_employee
+        FOREIGN KEY (employee_id)
+        REFERENCES employees(id)
 );
 
-CREATE TABLE IF NOT EXISTS audit_records (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  audit_cycle_id BIGINT NOT NULL,
-  asset_id BIGINT NOT NULL,
-  result VARCHAR(50) NOT NULL,
-  remarks TEXT
-);
-
-CREATE TABLE IF NOT EXISTS notifications (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  title VARCHAR(150) NOT NULL,
-  message TEXT,
-  is_read BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS activity_logs (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  user_id BIGINT,
-  action VARCHAR(255) NOT NULL,
-  details TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE activity_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT,
+    action VARCHAR(255) NOT NULL,
+    module_name VARCHAR(255) NOT NULL,
+    description VARCHAR(1000),
+    activity_time TIMESTAMP,
+    CONSTRAINT fk_activity_employee
+        FOREIGN KEY (employee_id)
+        REFERENCES employees(id)
 );

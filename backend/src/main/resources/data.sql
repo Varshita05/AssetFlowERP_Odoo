@@ -81,8 +81,19 @@ INSERT INTO bookings (
 );
 
 -- Notifications
-INSERT INTO notifications (title, message) VALUES
-(
-    'Welcome',
-    'AssetFlow ERP is ready for use.'
-);
+INSERT INTO notifications
+(title, message, employee_id, type, is_read, created_at)
+VALUES
+('Welcome',
+ 'Welcome to AssetFlow ERP',
+ 1,
+ 'GENERAL',
+ FALSE,
+ CURRENT_TIMESTAMP);
+
+ -- Activity Logs
+INSERT INTO activity_logs(employee_id, action, module_name, description, activity_time)
+VALUES
+(1,'LOGIN','Authentication','User logged in',CURRENT_TIMESTAMP),
+(2,'CREATE','Assets','Created Dell Laptop',CURRENT_TIMESTAMP),
+(1,'UPDATE','Maintenance','Updated maintenance ticket',CURRENT_TIMESTAMP);

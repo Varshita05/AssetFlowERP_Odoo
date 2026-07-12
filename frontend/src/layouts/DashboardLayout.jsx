@@ -74,7 +74,20 @@ const navigation = [
     ]
   },
   { name: 'Reports & Analytics', to: '/reports' },
-  { name: 'Notifications', to: '/notifications' },
+  {
+    name: "Notifications",
+    to: "/notifications/directory",
+    children: [
+      {
+        name: "Create Notification",
+        to: "/notifications/create"
+      },
+      {
+        name: "Notification Directory",
+        to: "/notifications/directory"
+      }
+    ]
+  },
   { name: 'Activity Logs', to: '/activity' },
   { name: 'Profile', to: '/profile' }
 ];
@@ -88,7 +101,8 @@ export default function DashboardLayout() {
     Allocation: true,
     Booking: true,
     Maintenance: true,
-    Audit: true
+    Audit: true,
+    Notifications: true
   });
 
   const toggleMenu = (menu) => {
